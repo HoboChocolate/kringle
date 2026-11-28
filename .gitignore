@@ -1,0 +1,10 @@
+# Python's own scratch files
+__pycache__/
+*.pyc
+
+# Scores belong to whoever is playing, not to the project
+highscore.txt
+superelves.txt
+
+# Backups of sounds before we changed them (kept on this computer only)
+sounds/*_original.wav
