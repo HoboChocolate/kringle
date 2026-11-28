@@ -116,6 +116,8 @@ PAD_REPEAT_DELAY_MS = 170   # hold this long before a move starts repeating
 PAD_REPEAT_MS = 50          # then repeat this often
 TRIGGER_PRESSED = 0.5       # ZL / ZR count as pressed past halfway (0 to 1)
 STICK_PUSHED = 0.5          # the left stick counts once pushed past halfway (0 to 1)
+KRINGLE_RUMBLE = 1.0        # how hard the controller shakes for 4 lines at once (0 to 1)
+KRINGLE_RUMBLE_MS = 600     # and for how long
 
 # Background pictures
 DECOR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -367,6 +369,7 @@ def lock_piece():
     if full_rows:
         if len(full_rows) >= 4:
             play_sound("hohoho")      # a Kringle! (4 lines at once)
+            pad_rumble()              # ...and the controller shakes with it
         else:
             play_sound("jingle")
         flashing = full_rows          # flash them first...
@@ -883,6 +886,17 @@ def pad_press(held, now):
     for button in list(pad_held):                   # forget let-go buttons
         if button not in held:
             del pad_held[button]
+
+
+def pad_rumble():
+    """Shake the controller for a Kringle. No controller, no shake, no fuss."""
+    if pad is None:
+        return
+    try:
+        # Two motors: a deep, heavy one and a light, buzzy one. Use both.
+        pad.rumble(KRINGLE_RUMBLE, KRINGLE_RUMBLE, KRINGLE_RUMBLE_MS)
+    except pygame.error:
+        pass          # this controller can't rumble; the ho-ho-ho still plays
 
 
 def pad_check():
