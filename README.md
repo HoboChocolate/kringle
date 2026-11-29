@@ -130,4 +130,8 @@ lots of help from [Claude](https://claude.ai) (Anthropic).
 
 *No reindeer were harmed in the making of this game. Several were rotated.*
 
+## 📃 License
+
+MIT: share it, change it, and pass it along. See the `LICENSE` file for details.
+
 🎄 **Merry Christmas, and happy stacking!** 🎄
