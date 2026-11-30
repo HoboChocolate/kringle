@@ -117,7 +117,6 @@ PAD_CONTROLS = {
     "stick_down":  "down",     # ...but pushing it up does nothing, so no surprise slams
     "zl":         "rotate_back",   # left trigger: turn counter-clockwise
     "zr":         "rotate",        # right trigger: turn clockwise, like the Up key
-    "a":          "rotate",        # A still turns clockwise too
     "b":          "slam",          # the only Chimney Slam button, so no accidents
                                    # (D-pad up does nothing, for the same reason)
     "plus":       "start_pause",
