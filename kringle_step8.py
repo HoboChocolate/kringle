@@ -1,4 +1,4 @@
-# Kringle Blocks 1.08
+# Kringle Blocks 1.09
 
 # Designed and directed by HoboChocolate and Caius Johnson,
 # Built with lots of help from Claude (Anthropic).
@@ -48,6 +48,8 @@ FLASH_MS = 150        # how long full rows flash before they vanish
 LINE_POINTS = {1: 100, 2: 300, 3: 500, 4: 800}
 SOFT_DROP_POINTS = 1  # per row when you press Down
 HARD_DROP_POINTS = 2  # per row when you press Space
+SLAM_COOLDOWN_MS = 500  # after a Chimney Slam, wait this long before the next one
+                        # (stops a double-tap from slamming the next piece too)
 NAUGHTY_BONUS = 1.25  # line points x 1.25 for pieces played all the way in Naughty mode
 
 # ---- Krampus (Caius's idea) ----
@@ -608,10 +610,10 @@ def draw_next():
                                      fill=color, outline="")
 
 
-def draw_message(text, height=0.5):
-    """White text across the board. height: 0 = top, 0.5 = middle, 1 = bottom."""
+def draw_message(text, height=0.5, color="white"):
+    """Text across the board. height: 0 = top, 0.5 = middle, 1 = bottom."""
     canvas.create_text(COLUMNS * CELL // 2, int(ROWS * CELL * height), text=text,
-                       fill="white", font=("Arial", 18, "bold"),
+                       fill=color, font=("Arial", 18, "bold"),
                        justify="center", tags="board")
 
 
@@ -668,9 +670,10 @@ def draw():
         draw_score_table(0.42)
     elif entering_name:
         draw_message(f"GAME OVER\nScore: {score:,}\n\n★ NEW SUPER ELF! ★\n"
-                     "Type your name, then press Enter", 0.32)
+                     "Type your name, then press Enter", 0.32, GOLD)
     elif game_over:
-        draw_message(f"GAME OVER\nScore: {score:,}\nPress R (or +) to try again", 0.2)
+        draw_message(f"GAME OVER\nScore: {score:,}\nPress R (or +) to try again",
+                     0.2, GOLD)
         draw_score_table(0.36)
     elif showing_scores:
         draw_score_table(0.3)
@@ -824,11 +827,18 @@ def key_up(event):
     turn_piece(clockwise=True)
 
 
+last_slam = 0.0    # when the last Chimney Slam happened (seconds)
+
+
 def key_space(event):
     """Hard drop: straight to the bottom, with a bigger bonus."""
-    global piece_row, score
+    global piece_row, score, last_slam
     if not can_steer():
         return
+    now = time.monotonic()
+    if (now - last_slam) * 1000 < SLAM_COOLDOWN_MS:
+        return       # too soon after the last slam: probably a double-tap
+    last_slam = now
     d = drop_distance()
     piece_row += d
     score += d * HARD_DROP_POINTS
