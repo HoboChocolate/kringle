@@ -147,13 +147,10 @@ PIECES = {
     "Tree":       {"cells": [(0, 1), (1, 0), (1, 1), (1, 2)], "color": "#2d9a4a", "art": "tree_T"},
 }
 
-# Krampus is a "Y": two loose horns on top, his head and body underneath.
-#   H . H
-#   . K .
-#   . K .
+# Krampus is a bar 3 blocks long: horns on top, then his face, then his body.
 KRAMPUS = "Krampus"
-PIECES[KRAMPUS] = {"cells": [(0, 0), (0, 2), (1, 1), (2, 1)],
-                   "color": KRAMPUS_COLOR, "art": "krampus_Y"}
+PIECES[KRAMPUS] = {"cells": [(0, 0), (1, 0), (2, 0)],
+                   "color": KRAMPUS_COLOR, "art": "krampus_bar"}
 # The everyday pieces: Krampus is never picked as the "next" piece.
 NORMAL_PIECES = [name for name in PIECES if name != KRAMPUS]
 

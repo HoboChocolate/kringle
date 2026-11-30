@@ -21,7 +21,7 @@ at once... well, you'll hear about it. **Ho ho ho!**
 | 🍬 **Candy Canes** | the two hooked shapes, one bending each way |
 | 🦌 **Reindeer** | the two zig-zags, one leaning each way |
 | 🎄 **Tree** | the T shape, with a star on top |
-| 😈 **Krampus** | a sneaky "Y": his head, and two loose horns on top (see below) |
+| 😈 **Krampus** | a short bar, three long: horns, face, and furry tummy (see below) |
 
 ## ❄️ How to Play
 
@@ -36,9 +36,8 @@ Clear **four rows at once** and you've made a **Kringle**: Santa shouts
 
 *Caius's idea.* Every so often, **Krampus** giggles and jumps in instead of the
 next piece, at any angle and in any column. He falls a bit faster, and you can't
-move, turn, or drop him. When he lands, his horns stay right where they are (even
-in mid-air!), and he pushes a **row of coal** in from the bottom, lifting the
-whole stack. The coal row has one gap, so you can clear it like any other row.
+move, turn, or drop him. When he lands, he pushes a **row of coal** in from the
+bottom, lifting the whole stack. The coal row has one gap, so you can clear it like any other row.
 
 He never comes in the first 30 seconds of a game, and he takes a break between visits.
 
