@@ -21,6 +21,7 @@ at once... well, you'll hear about it. **Ho ho ho!**
 | 🍬 **Candy Canes** | the two hooked shapes, one bending each way |
 | 🦌 **Reindeer** | the two zig-zags, one leaning each way |
 | 🎄 **Tree** | the T shape, with a star on top |
+| 😈 **Krampus** | a sneaky "Y": his head, and two loose horns on top (see below) |
 
 ## ❄️ How to Play
 
@@ -30,6 +31,16 @@ for more points, and every 10 rows the game gets faster.
 
 Clear **four rows at once** and you've made a **Kringle**: Santa shouts
 "Ho ho ho!" and, if you're using a controller, it rumbles in your hands.
+
+### Look Out for Krampus!
+
+*Caius's idea.* Every so often, **Krampus** giggles and jumps in instead of the
+next piece, at any angle and in any column. He falls a bit faster, and you can't
+move, turn, or drop him. When he lands, his horns stay right where they are (even
+in mid-air!), and he pushes a **row of coal** in from the bottom, lifting the
+whole stack. The coal row has one gap, so you can clear it like any other row.
+
+He never comes in the first 30 seconds of a game, and he takes a break between visits.
 
 ### Nice or Naughty?
 
@@ -83,7 +94,7 @@ it's saved on the Top 5 list. Press **H** during a game to check the standings.
 You'll need **Python 3** with **tkinter** (most systems already have it).
 
 ```
-python3 kringle_step7.py
+python3 kringle_step8.py
 ```
 
 If you get an error about `tkinter` on Debian, Ubuntu, or Linux Mint:
@@ -108,8 +119,8 @@ Linux Mint.
 
 ## 🧝 Make It Your Own
 
-- **Your own sounds:** put any `.wav` file named `jingle.wav`, `hohoho.wav`, or
-  `music.wav` in the `sounds` folder. The "Ho ho ho!" in this game was recorded
+- **Your own sounds:** put any `.wav` file named `jingle.wav`, `hohoho.wav`,
+  `giggle.wav` (Krampus), or `music.wav` in the `sounds` folder. The "Ho ho ho!" in this game was recorded
   by HoboChocolate himself.
 - **Your own settings:** speed, scoring, colors, snow, and controller buttons all
   sit in clearly labeled blocks near the top of the game file.
@@ -119,9 +130,9 @@ Linux Mint.
 ## 📜 How It Was Made
 
 Kringle Blocks was built one step at a time, and every step is kept in the repo:
-`kringle_step2.py` through `kringle_step7.py` show the game growing, from the first
-falling blocks to Christmas art, sound, Super Elves, controller support, and
-fullscreen. The newest step file is always the current game.
+`kringle_step2.py` through `kringle_step8.py` show the game growing, from the first
+falling blocks to Christmas art, sound, Super Elves, controller support,
+fullscreen, and Krampus. The newest step file is always the current game.
 
 ## 🎅 Credits
 

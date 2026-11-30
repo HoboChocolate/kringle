@@ -5,7 +5,7 @@ HoboChocolate (R. Johnson) and his son Caius, built with help from Claude.
 
 ## Running it
 
-    python3 kringle_step7.py
+    python3 kringle_step8.py
 
 A game controller (made for the Nintendo Switch Pro Controller) works if
 pygame is installed; without it the game is keyboard-only.
@@ -18,9 +18,10 @@ as history. New features go into a new step file unless asked otherwise.
 - `kringle_stepN.py` — the whole game in one file. Sections, top to bottom:
   settings, pieces, game state, scores, sound/music, rules, artwork, drawing,
   snow, game clock, keys, window building.
-- `images/blocks45/` — piece art: `<art>_r0..r3.png` (one per rotation) and `<art>_next.png`.
+- `images/blocks45/` — piece art: `<art>_r0..r3.png` (one per rotation) and `<art>_next.png`,
+  plus `coal.png` (one square, for Krampus's coal row).
 - `images/decor/` — `brick.png` (tiles seamlessly) and `shelf_elf.png`.
-- `sounds/` — `jingle.wav`, `hohoho.wav`, `music.wav` (any .wav of the same name can replace them).
+- `sounds/` — `jingle.wav`, `hohoho.wav`, `giggle.wav` (Krampus), `music.wav` (any .wav of the same name can replace them).
   `*_original.wav` are local backups from before we changed a sound; not in git.
 - `superelves.txt` / `highscore.txt` — local scores, not committed to git.
 
