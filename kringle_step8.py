@@ -52,7 +52,7 @@ NAUGHTY_BONUS = 1.25  # line points x 1.25 for pieces played all the way in Naug
 
 # ---- Krampus (Caius's idea) ----
 # Now and then Krampus jumps in instead of the next piece. You can't steer him,
-# and when he lands he pushes a row of coal in from the bottom.
+# and in Naughty mode he pushes a row of coal in from the bottom when he lands.
 KRAMPUS_NOT_BEFORE_S = 30    # he never comes in the first 30 seconds of a game
 KRAMPUS_MIN_GAP_S = 45       # ...and waits at least this long between visits
 KRAMPUS_CHANCE = 0.15        # after that, each new piece has this chance of being him
@@ -428,7 +428,7 @@ def lock_piece():
     global flashing, flash_id
     for r, c in piece_cells:
         board[piece_row + r][piece_col + c] = piece_look(r, c)
-    if piece_name == KRAMPUS and not push_coal_row():
+    if krampus_leaves_coal() and not push_coal_row():
         end_game()        # the coal pushed the stack out of the chimney
         return
     full_rows = [r for r in range(ROWS) if None not in board[r]]
@@ -443,6 +443,12 @@ def lock_piece():
         flash_id = window.after(FLASH_MS, finish_clear)   # ...then clear
     else:
         spawn_piece()
+
+
+def krampus_leaves_coal():
+    """Krampus only leaves coal for naughty players (Naughty mode, no ghost).
+    Coal already on the board stays there if the player switches back to Nice."""
+    return piece_name == KRAMPUS and not ghost_on
 
 
 def push_coal_row():

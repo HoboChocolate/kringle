@@ -36,8 +36,12 @@ Clear **four rows at once** and you've made a **Kringle**: Santa shouts
 
 *Caius's idea.* Every so often, **Krampus** giggles and jumps in instead of the
 next piece, at any angle and in any column. He falls a bit faster, and you can't
-move, turn, or drop him. When he lands, he pushes a **row of coal** in from the
-bottom, lifting the whole stack. The coal row has one gap, so you can clear it like any other row.
+move, turn, or drop him.
+
+If you're playing in **Naughty mode** when he lands, he pushes a **row of coal**
+in from the bottom, lifting the whole stack. The coal row has one gap, so you can
+clear it like any other row. In Nice mode he just lands and leaves no coal, but
+coal that's already there stays put when you switch back to Nice.
 
 He never comes in the first 30 seconds of a game, and he takes a break between visits.
 
