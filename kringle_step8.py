@@ -1,4 +1,4 @@
-# Kringle Blocks 1.09
+# Kringle Blocks 1.10
 
 # Designed and directed by HoboChocolate and Caius Johnson,
 # Built with lots of help from Claude (Anthropic).
@@ -115,11 +115,11 @@ PAD_CONTROLS = {
     "stick_left":  "left",     # the left stick works like the D-pad...
     "stick_right": "right",
     "stick_down":  "down",     # ...but pushing it up does nothing, so no surprise slams
-    "dpad_up":    "slam",
-    "zl":         "slam",
-    "zr":         "slam",
-    "a":          "rotate",        # clockwise, like the Up key
-    "b":          "rotate_back",   # the other way (controller only)
+    "zl":         "rotate_back",   # left trigger: turn counter-clockwise
+    "zr":         "rotate",        # right trigger: turn clockwise, like the Up key
+    "a":          "rotate",        # A still turns clockwise too
+    "b":          "slam",          # the only Chimney Slam button, so no accidents
+                                   # (D-pad up does nothing, for the same reason)
     "plus":       "start_pause",
     "minus":      "music",
 }

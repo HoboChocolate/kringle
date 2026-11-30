@@ -78,10 +78,10 @@ it's saved on the Top 5 list. Press **H** during a game to check the standings.
 | Keyboard | Controller (Nintendo Switch Pro Controller) | What it does |
 |---|---|---|
 | ← → | D-pad or left stick | Move |
-| ↑ | A | Rotate |
-| | B | Rotate the other way |
+| ↑ | ZR or A | Rotate clockwise |
+| | ZL | Rotate counter-clockwise |
 | ↓ | D-pad or left stick down | Drop a step |
-| Space | D-pad up, ZL, or ZR | **Chimney Slam** (drop all the way) |
+| Space | B | **Chimney Slam** (drop all the way) |
 | P | + | Pause |
 | R | + (after Game Over) | Restart |
 | Enter, or click | + | Start |
