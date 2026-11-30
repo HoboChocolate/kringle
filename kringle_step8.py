@@ -1179,4 +1179,4 @@ if pad_start():
     pad_check()  # start listening for a game controller
 window.mainloop()
 
-# HoboChocolate (R. Johnson)/Claude 11/2026
+# HoboChocolate (R. Johnson), Caius Johnson & Claude (Anthropic) 11/2026
