@@ -7,8 +7,9 @@ the presents kept falling — so grab your mouse!*
 **Kringle Blocks** is a cozy Christmas falling-blocks game. Santa, reindeer,
 candy canes, presents, and Christmas trees tumble down the chimney, and it's your
 job to stack them into neat rows before they pile up to the top. Snow drifts down
-behind the board, an elf keeps watch from his shelf, and if you clear four rows
-at once... well, you'll hear about it. **Ho ho ho!**
+behind the board, holly hangs in the top corners, an elf keeps watch from his
+shelf, and if you clear four rows at once... well, you'll hear about it.
+**Ho ho ho!**
 
 ![A game of Kringle Blocks in progress](screenshots/gameplay.png)
 
@@ -70,6 +71,8 @@ You also get a little extra for dropping pieces yourself: 1 point per row with
 
 Beat the lowest score on the board and you become a **Super Elf**: type your name, and
 it's saved on the Top 5 list. Press **H** during a game to check the standings.
+
+![Typing your name in after a new high score](screenshots/high_score.png)
 
 ![The Top 5 Super Elves](screenshots/super_elves.png)
 
