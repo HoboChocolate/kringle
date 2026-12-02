@@ -11,6 +11,8 @@ behind the board, holly hangs in the top corners, an elf keeps watch from his
 shelf, and if you clear four rows at once... well, you'll hear about it.
 **Ho ho ho!**
 
+🔗 **Project page:** [hobochocolate.com/kringle-blocks](https://hobochocolate.com/kringle-blocks)
+
 ![A game of Kringle Blocks in progress](screenshots/gameplay.png)
 
 ## 🎁 Meet the Pieces
