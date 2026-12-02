@@ -1,11 +1,10 @@
-# Kringle Blocks 1.11
+# Kringle Blocks 1.10
 
 # Designed and directed by HoboChocolate and Caius Johnson,
 # Built with lots of help from Claude (Anthropic).
 
 # No reindeer were harmed in the making of this game. Several were rotated.
 
-import math
 import os
 import random
 import shutil
@@ -84,18 +83,12 @@ FRAME_COLOR = "#1a1210"    # iron frame around the board
 
 # ---- Window layout ----
 MARGIN = 20                 # space around the edges (bricks show here)
-SIDE_WIDTH = 212            # width of the side panel (wider = roomier text)
+SIDE_WIDTH = 170            # width of the side panel
 BOARD_X, BOARD_Y = MARGIN, MARGIN
 SIDE_X = BOARD_X + COLUMNS * CELL + 24
 WINDOW_W = SIDE_X + SIDE_WIDTH + MARGIN
 WINDOW_H = BOARD_Y + ROWS * CELL + MARGIN
 START_FULLSCREEN = False    # True = the game opens filling the whole screen
-
-# ---- Holly in the top corners (behind the blocks) ----
-HOLLY_SIZE = 56             # how long the longest leaf is, in pixels
-HOLLY_LEAF = "#2f8f4c"      # Christmas green
-HOLLY_EDGE = "#0f3f22"      # near-black green outline, like the piece art
-HOLLY_BERRY = "#d62828"     # the berries
 
 # ---- Falling snow (behind the blocks) ----
 SNOW_FLAKES = 45            # how many flakes
@@ -111,12 +104,6 @@ music_proc = None  # the running music player, so it can be stopped
 # The first sound player found on this computer is used (Linux, Mac).
 PLAYER = next((p for p in ("paplay", "pw-play", "aplay", "afplay")
                if shutil.which(p)), None)
-
-# ---- The elf on his shelf ----
-# tkinter can only resize by whole numbers, so his size is a fraction:
-# (3, 5) means three fifths. Make the bottom number smaller for a bigger elf,
-# but much past (3, 4) and his hat reaches up behind the side panel.
-ELF_SCALE = (3, 5)
 
 # ---- Game controller (made for the Nintendo Switch Pro Controller) ----
 # Which button does what. The names on the left are the buttons; the names
@@ -412,11 +399,9 @@ def ask_for_name():
     global entering_name, name_box
     entering_name = True
     short_enough = (window.register(lambda text: len(text) <= NAME_LENGTH), "%P")
-    name_box = tk.Entry(canvas, font=("Arial", 20, "bold"), width=NAME_LENGTH,
+    name_box = tk.Entry(canvas, font=("Arial", 18, "bold"), width=NAME_LENGTH,
                         justify="center", bg=GRID_COLOR, fg=GOLD,
                         insertbackground=GOLD, relief="flat",
-                        highlightthickness=2, highlightbackground=GOLD,
-                        highlightcolor=GOLD,          # a gold ring, so you see it
                         validate="key", validatecommand=short_enough)
     canvas.create_window(COLUMNS * CELL // 2, int(ROWS * CELL * 0.52),
                          window=name_box, tags="namebox")
@@ -560,13 +545,6 @@ def load_piece_art(name):
         next_art.pop(name, None)
 
 
-def shrink(picture, parts, of):
-    """A smaller copy of a picture: 'parts' out of 'of' (3 out of 5 = three
-    fifths). tkinter only knows whole numbers, so we do it in two moves:
-    blow the picture up 'parts' times, then keep every 'of'th pixel."""
-    return picture.zoom(parts).subsample(of)
-
-
 def load_decor():
     """Load the brick and elf pictures. Missing files just mean no decoration."""
     for key, filename in (("brick", "brick.png"), ("elf", "shelf_elf.png")):
@@ -574,8 +552,6 @@ def load_decor():
             decor[key] = tk.PhotoImage(file=os.path.join(DECOR_DIR, filename))
         except tk.TclError:
             pass
-    if "elf" in decor:
-        decor["elf"] = shrink(decor["elf"], *ELF_SCALE)   # he was too big
 
 
 def piece_look(r, c):
@@ -633,22 +609,11 @@ def draw_next():
                                      fill=color, outline="")
 
 
-def draw_message(text, height=0.5, color="white", size=18):
+def draw_message(text, height=0.5, color="white"):
     """Text across the board. height: 0 = top, 0.5 = middle, 1 = bottom."""
     canvas.create_text(COLUMNS * CELL // 2, int(ROWS * CELL * height), text=text,
-                       fill=color, font=("Arial", size, "bold"),
+                       fill=color, font=("Arial", 18, "bold"),
                        justify="center", tags="board")
-
-
-def draw_plaque(top, bottom, width=420):
-    """A dark, gold-edged board to sit behind a message, so the words don't
-    have to fight the grid and the snow. Heights work like draw_message's."""
-    x0 = (COLUMNS * CELL - width) // 2
-    y0, y1 = int(ROWS * CELL * top), int(ROWS * CELL * bottom)
-    canvas.create_rectangle(x0 + 6, y0 + 6, x0 + width + 6, y1 + 6,
-                            fill="#000000", outline="", tags="board")   # shadow
-    canvas.create_rectangle(x0, y0, x0 + width, y1, fill=BG_COLOR,
-                            outline=GOLD, width=3, tags="board")
 
 
 def draw_score_table(height):
@@ -703,23 +668,14 @@ def draw():
                      "(Naughty scores 25% more!)", 0.2)
         draw_score_table(0.42)
     elif entering_name:
-        # Hard to miss on purpose: this is the one screen you must not walk
-        # away from, because the name box is waiting for you.
-        draw_plaque(0.25, 0.56)
-        draw_message("GAME OVER", 0.285, TEXT_COLOR, 15)
-        draw_message("★  NEW SUPER ELF!  ★", 0.335, GOLD, 24)
-        draw_message(f"Score: {score:,}", 0.395, GOLD, 19)
-        draw_message("Type your name, then press Enter", 0.45, TEXT_COLOR, 14)
+        draw_message(f"GAME OVER\nScore: {score:,}\n\n★ NEW SUPER ELF! ★\n"
+                     "Type your name, then press Enter", 0.32, GOLD)
     elif game_over:
-        # 380 wide, the same as the score table underneath it, so the two
-        # boards line up down the middle of the chimney.
-        draw_plaque(0.138, 0.262, 380)
         draw_message(f"GAME OVER\nScore: {score:,}\nPress R (or +) to try again",
                      0.2, GOLD)
         draw_score_table(0.36)
     elif showing_scores:
         draw_score_table(0.3)
-        draw_plaque(0.629, 0.691, 340)
         draw_message("Press H to keep playing", 0.66)
     elif paused:
         draw_message("PAUSED\nPress P (or +) to keep playing")
@@ -739,43 +695,6 @@ def draw():
     room.itemconfig(music_text, text="ON" if music_on else "OFF",
                     fill=GOLD if music_on else "#8a8a8a")
     draw_next()
-
-
-# ---- Holly ----
-# One leaf, drawn as a spiky outline pointing right, one unit long. make_holly
-# stretches, spins and mirrors this same shape to make all six leaves.
-HOLLY_OUTLINE = [(0.00, 0.00), (0.12, -0.09), (0.23, -0.23), (0.35, -0.10),
-                 (0.49, -0.25), (0.63, -0.11), (0.78, -0.22), (0.92, -0.08),
-                 (1.00, 0.00), (0.92, 0.08), (0.78, 0.22), (0.63, 0.11),
-                 (0.49, 0.25), (0.35, 0.10), (0.23, 0.23), (0.12, 0.09)]
-
-
-def holly_leaf(x, y, angle, length, facing):
-    """One leaf growing out of (x, y). 'angle' is the way it points, in
-    degrees (0 = straight across, 90 = straight down). 'facing' is 1 for the
-    left corner and -1 to mirror the leaf for the right one."""
-    turn = math.radians(angle)
-    points = []
-    for unit_x, unit_y in HOLLY_OUTLINE:
-        long_x, long_y = unit_x * length, unit_y * length          # stretch it
-        spun_x = long_x * math.cos(turn) - long_y * math.sin(turn)  # spin it
-        spun_y = long_x * math.sin(turn) + long_y * math.cos(turn)
-        points.append((x + facing * spun_x, y + spun_y))
-    canvas.create_polygon(points, fill=HOLLY_LEAF, outline=HOLLY_EDGE,
-                          width=2, tags="holly")
-
-
-def make_holly():
-    """A sprig of holly in each top corner of the board. It is drawn once and
-    never again: the blocks are drawn on top of it, so a piece landing up
-    there simply covers it, and nothing is ever hidden behind it."""
-    for facing, x in ((1, 6), (-1, COLUMNS * CELL - 6)):
-        for angle, share in ((14, 1.0), (62, 0.88)):
-            holly_leaf(x, 8, angle, HOLLY_SIZE * share, facing)
-        for across, down, size in ((9, 9, 5), (19, 15, 5), (8, 21, 4)):
-            canvas.create_oval(x + facing * across - size, 8 + down - size,
-                               x + facing * across + size, 8 + down + size,
-                               fill=HOLLY_BERRY, outline=HOLLY_EDGE, tags="holly")
 
 
 # ---- Falling snow ----
@@ -1180,41 +1099,41 @@ canvas = tk.Canvas(room, width=board_w, height=board_h,
 room.create_window(BOARD_X, BOARD_Y, window=canvas, anchor="nw")
 
 # Side panel: a dark plaque hung on the bricks
-PANEL_BOTTOM = BOARD_Y + 730     # tall enough for the controls list
+PANEL_BOTTOM = BOARD_Y + 625     # tall enough for the controls list
 room.create_rectangle(SIDE_X + 4, BOARD_Y + 4, SIDE_X + SIDE_WIDTH + 4,
                       PANEL_BOTTOM + 4, fill="#000000", outline="")   # shadow
 room.create_rectangle(SIDE_X, BOARD_Y, SIDE_X + SIDE_WIDTH, PANEL_BOTTOM,
                       fill=BG_COLOR, outline=GOLD, width=2)
-TEXT_X = SIDE_X + 16
+TEXT_X = SIDE_X + 14
 
 
 def panel_heading(text, y, x=TEXT_X):
     return room.create_text(x, y, text=text, anchor="nw",
-                            font=("Arial", 13, "bold"), fill=TEXT_COLOR)
+                            font=("Arial", 11, "bold"), fill=TEXT_COLOR)
 
 
 def panel_value(y, x=TEXT_X):
     """A spot for a number; draw() fills in the text."""
     return room.create_text(x, y, text="", anchor="nw",
-                            font=("Arial", 23, "bold"), fill=GOLD)
+                            font=("Arial", 18, "bold"), fill=GOLD)
 
 
-panel_heading("NEXT", BOARD_Y + 8)
-next_canvas = tk.Canvas(room, width=SIDE_WIDTH - 32, height=80, bg=GRID_COLOR,
+panel_heading("NEXT", BOARD_Y + 12)
+next_canvas = tk.Canvas(room, width=SIDE_WIDTH - 28, height=92, bg=GRID_COLOR,
                         highlightthickness=0)
 room.create_window(TEXT_X, BOARD_Y + 32, window=next_canvas, anchor="nw")
 
-y = BOARD_Y + 122
-STEP = 60               # one heading plus its number, with a little air
-panel_heading("SCORE", y);  score_text = panel_value(y + 20);  y += STEP
-panel_heading("LINES", y);  lines_text = panel_value(y + 20);  y += STEP
-panel_heading("LEVEL", y);  level_text = panel_value(y + 20);  y += STEP
-panel_heading("BEST", y);   high_text = panel_value(y + 20);   y += STEP
+y = BOARD_Y + 138
+STEP = 54
+panel_heading("SCORE", y);  score_text = panel_value(y + 18);  y += STEP
+panel_heading("LINES", y);  lines_text = panel_value(y + 18);  y += STEP
+panel_heading("LEVEL", y);  level_text = panel_value(y + 18);  y += STEP
+panel_heading("BEST", y);   high_text = panel_value(y + 18);   y += STEP
 mode_heading = panel_heading("MODE", y)
-mode_text = panel_value(y + 20);  y += STEP
-panel_heading("SOUND", y);  sound_text = panel_value(y + 20)
-panel_heading("MUSIC", y, TEXT_X + 96)
-music_text = panel_value(y + 20, TEXT_X + 96);  y += STEP
+mode_text = panel_value(y + 18);  y += STEP
+panel_heading("SOUND", y);  sound_text = panel_value(y + 18)
+panel_heading("MUSIC", y, TEXT_X + 74)
+music_text = panel_value(y + 18, TEXT_X + 74);  y += STEP
 
 room.create_line(TEXT_X, y - 4, SIDE_X + SIDE_WIDTH - 14, y - 4, fill=GRID_COLOR)
 CONTROLS = [("←  →", "Move"), ("↑", "Rotate"), ("↓", "Drop a Step"),
@@ -1223,11 +1142,11 @@ CONTROLS = [("←  →", "Move"), ("↑", "Rotate"), ("↓", "Drop a Step"),
             ("H", "Super Elves"), ("Enter", "Start"),
             ("F11", "Fullscreen"), ("Esc", "Quit")]
 for i, (key, action) in enumerate(CONTROLS):
-    row_y = y + 8 + i * 18      # 18 pixels per line keeps the list above the elf
+    row_y = y + 2 + i * 12      # 12 pixels per line keeps the list above the elf
     room.create_text(TEXT_X, row_y, text=key, anchor="nw",
-                     font=("Arial", 11, "bold"), fill=GOLD)
-    room.create_text(TEXT_X + 58, row_y, text=action, anchor="nw",
-                     font=("Arial", 11), fill=TEXT_COLOR)
+                     font=("Arial", 9, "bold"), fill=GOLD)
+    room.create_text(TEXT_X + 50, row_y, text=action, anchor="nw",
+                     font=("Arial", 9), fill=TEXT_COLOR)
 
 # The elf, sitting on his shelf in the bottom right corner
 if "elf" in decor:
@@ -1261,7 +1180,6 @@ if START_FULLSCREEN:
     key_fullscreen()
 
 load_art()   # load the Christmas pictures (must come after the window exists)
-make_holly() # hang the holly in the top corners, behind everything
 make_snow()  # scatter the snowflakes behind the board
 draw()       # show the title screen; the game starts when the player is ready
 snow_step()  # start the snow falling
