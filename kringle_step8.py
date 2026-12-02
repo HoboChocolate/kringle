@@ -711,11 +711,15 @@ def draw():
         draw_message(f"Score: {score:,}", 0.395, GOLD, 19)
         draw_message("Type your name, then press Enter", 0.45, TEXT_COLOR, 14)
     elif game_over:
+        # 380 wide, the same as the score table underneath it, so the two
+        # boards line up down the middle of the chimney.
+        draw_plaque(0.138, 0.262, 380)
         draw_message(f"GAME OVER\nScore: {score:,}\nPress R (or +) to try again",
                      0.2, GOLD)
         draw_score_table(0.36)
     elif showing_scores:
         draw_score_table(0.3)
+        draw_plaque(0.629, 0.691, 340)
         draw_message("Press H to keep playing", 0.66)
     elif paused:
         draw_message("PAUSED\nPress P (or +) to keep playing")
