@@ -5,7 +5,7 @@ HoboChocolate (R. Johnson) and his son Caius, built with help from Claude.
 
 ## Running it
 
-    python3 kringle_step9.py
+    python3 kringle_step10.py
 
 A game controller (made for the Nintendo Switch Pro Controller) works if
 pygame is installed; without it the game is keyboard-only.

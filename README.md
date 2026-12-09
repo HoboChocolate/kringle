@@ -102,8 +102,13 @@ it's saved on the Top 5 list. Press **H** during a game to check the standings.
 You'll need **Python 3** with **tkinter** (most systems already have it).
 
 ```
-python3 kringle_step9.py
+python3 kringle_step10.py
 ```
+
+The game measures your screen when it starts and picks the biggest board that
+fits, so it works on a small laptop as well as a big monitor. On a 1366x768
+screen the squares come out at 30 pixels instead of 45; on anything roomy you
+get the full size. **F11** fills the screen either way.
 
 If you get an error about `tkinter` on Debian, Ubuntu, or Linux Mint:
 
@@ -138,10 +143,11 @@ Linux Mint.
 ## 📜 How It Was Made
 
 Kringle Blocks was built one step at a time, and every step is kept in the repo:
-`kringle_step2.py` through `kringle_step9.py` show the game growing, from the first
+`kringle_step2.py` through `kringle_step10.py` show the game growing, from the first
 falling blocks to Christmas art, sound, Super Elves, controller support,
-fullscreen, and Krampus, finishing with step 9's holly, roomier side panel, and
-gold plaques behind the messages. The newest step file is always the current game.
+fullscreen, and Krampus, through step 9's holly, roomier side panel, and gold
+plaques behind the messages, to step 10, which sizes the game to your screen.
+The newest step file is always the current game.
 
 ## 🎅 Credits
 
