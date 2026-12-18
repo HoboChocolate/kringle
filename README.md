@@ -134,7 +134,7 @@ Linux Mint.
 
 - **Your own sounds:** put any `.wav` file named `jingle.wav`, `hohoho.wav`,
   `giggle.wav` (Krampus), or `music.wav` in the `sounds` folder. The "Ho ho ho!" in this game was recorded
-  by HoboChocolate himself.
+  by Randolph J Johnson himself.
 - **Your own settings:** speed, scoring, colors, snow, and controller buttons all
   sit in clearly labeled blocks near the top of the game file.
 - **Missing a picture or sound?** No problem. The game falls back to plain
@@ -151,7 +151,7 @@ The newest step file is always the current game.
 
 ## 🎅 Credits
 
-Designed and directed by **HoboChocolate** and his son **Caius**, built with
+Designed and directed by **Randolph J Johnson** and his son **Caius**, built with
 lots of help from [Claude](https://claude.ai) (Anthropic).
 
 *No reindeer were harmed in the making of this game. Several were rotated.*

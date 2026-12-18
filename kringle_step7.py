@@ -1,6 +1,6 @@
 # Kringle Blocks 1.07
 
-# Designed and directed by HoboChocolate and Caius Johnson,
+# Designed and directed by Randolph J Johnson and Caius Johnson,
 # Built with lots of help from Claude (Anthropic).
 
 # No reindeer were harmed in the making of this game. Several were rotated.
@@ -1075,4 +1075,4 @@ if pad_start():
     pad_check()  # start listening for a game controller
 window.mainloop()
 
-# HoboChocolate (R. Johnson)/Claude 11/2026
+# Randolph J Johnson/Claude 11/2026

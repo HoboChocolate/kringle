@@ -1,7 +1,7 @@
 # Kringle Blocks
 
 A Christmas falling-blocks game in Python + tkinter, designed and directed by
-HoboChocolate (R. Johnson) and his son Caius, built with help from Claude.
+Randolph J Johnson and his son Caius, built with help from Claude.
 
 ## Running it
 

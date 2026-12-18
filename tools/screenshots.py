@@ -20,7 +20,7 @@ with only its window.mainloop() swapped out so this script can drive it a
 piece at a time instead of waiting for a player. It needs a screen, so run
 it on the desktop, not over a plain ssh session.
 
-HoboChocolate (R. Johnson), Caius Johnson & Claude (Anthropic) 12/2026
+Randolph J Johnson, Caius Johnson & Claude (Anthropic) 12/2026
 """
 import glob
 import os
